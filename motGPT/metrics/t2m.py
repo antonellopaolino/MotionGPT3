@@ -1,5 +1,6 @@
 from typing import List
 import os
+from pathlib import Path 
 import torch
 from torch import Tensor
 from torchmetrics import Metric
@@ -108,9 +109,8 @@ class TM2TMetrics(Metric):
         self.t2m_motionencoder = instantiate_from_config(cfg.METRIC.TM2T.t2m_motionencoder)
 
         # load pretrianed
-        t2m_checkpoint = torch.load(os.path.join(
-            cfg.METRIC.TM2T.t2m_path, dataname, "text_mot_match/model/finest.tar"),
-                                    map_location="cpu")
+        t2m_checkpoint_path = Path(cfg.METRIC.TM2T.t2m_path) / dataname / "text_mot_match/model/finest.tar"
+        t2m_checkpoint = torch.load(t2m_checkpoint_path, map_location="cpu")
 
         self.t2m_textencoder.load_state_dict(t2m_checkpoint["text_encoder"])
         self.t2m_moveencoder.load_state_dict(
