@@ -1,0 +1,45 @@
+name: env_mgpt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - bert_score
+    - bpy
+    - einops
+    - hydra-core
+    - imageio
+    - ipython
+    - joblib
+    - gdown
+    - gradio
+    - matplotlib
+    - moviepy
+    - nlg_metricverse
+    - numpy
+    - omegaconf
+    - opencv_python
+    - opencv_python_headless
+    - orjson
+    - librosa
+    - pandas
+    - peft
+    - Pillow
+    - psutil
+    - pyrender
+    - pytorch_lightning
+    - rich
+    - scikit_learn
+    - scipy
+    - Shapely
+    - shortuuid
+    - spacy
+    - thinc
+    - --extra-index-url https://download.pytorch.org/whl/cu128
+    - torch==2.9.0+cu128
+    - torchmetrics
+    - torchtext
+    - tqdm
+    - transformers
+    - trimesh
